@@ -44,3 +44,34 @@ for line in lines:
     raise Exception("No valid sequence found for barcode: " + line)
 
 print("Day 4, Part 1: " + str(out))
+
+def is_valid(barcode, length):
+  columns = {}
+
+  for i, char in enumerate(barcode):
+
+    # Ignore unknown characters
+    if char == '?':
+      continue
+
+    # Determine which instruction column this belongs to
+    column = i % length
+
+    # Have we encountered this column before?
+    if column not in columns:
+      columns[column] = char
+
+    # If so, does the character match?
+    elif columns[column] != char:
+      return False
+
+  return True
+
+barcode = ''.join(lines)
+out2 = 0
+for length in range(1, len(barcode) + 1):
+  if is_valid(barcode, length):
+    out2 = length
+    break
+
+print("Day 4, Part 2: " + str(out2))
