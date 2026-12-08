@@ -13,38 +13,6 @@ if __name__ == "__main__":
       lines = read.splitlines()
       f.close()
 
-ROYGBV = ["r", "o", "y", "g", "b", "v"]
-
-def sequences():
-  length = 1
-  while True:
-    for sequence in product(ROYGBV, repeat=length):
-      yield ''.join(sequence)
-
-    length += 1
-
-def checkBarcode(needle, haystack):
-  for i, char in enumerate(haystack):
-    if char == "?":
-      continue
-
-    pos = i % len(needle)
-    if char != needle[pos]:
-      return False
-
-  return True
-
-out = 0
-for line in lines:
-  for sequence in sequences():
-    if checkBarcode(sequence, line):
-      out += len(sequence)
-      break
-  else:
-    raise Exception("No valid sequence found for barcode: " + line)
-
-print("Day 4, Part 1: " + str(out))
-
 def is_valid(barcode, length):
   columns = {}
 
@@ -66,6 +34,15 @@ def is_valid(barcode, length):
       return False
 
   return True
+
+out = 0
+for line in lines:
+  for length in range(1, len(line) + 1):
+    if is_valid(line, length):
+      out += length
+      break
+
+print("Day 4, Part 1: " + str(out))
 
 barcode = ''.join(lines)
 out2 = 0
